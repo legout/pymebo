@@ -1,0 +1,72 @@
+[project]
+name = "pymebo"
+version = "0.1.0"
+description = "A high-performance Python message broker with pub/sub, request/reply, and JetStream-like features"
+readme = "README.md"
+authors = [
+    { name = "legout", email = "ligno.blades@gmail.com" }
+]
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["message-broker", "pub-sub", "async", "distributed"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Distributed Computing",
+    "Topic :: System :: Networking",
+]
+dependencies = [
+    "msgpack>=1.0.0",
+    "structlog>=23.0.0",
+    "click>=8.0.0",
+    "uvloop>=0.19.0",
+    "plyvel>=1.4.0",
+    "lz4>=4.0.0",
+    "websockets>=11.0.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+monitoring = [
+    "prometheus-client>=0.16.0",
+]
+docs = [
+    "mkdocs>=1.4.0",
+    "mkdocs-material>=9.0.0",
+    "mkdocs-mermaid2-plugin>=1.0.0",
+]
+
+[project.scripts]
+message-broker = "python_message_broker.broker.cli:main"
+mb-client = "python_message_broker.client.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-org/python-message-broker"
+Repository = "https://github.com/your-org/python-message-broker"
+
+[build-system]
+requires = ["uv_build>=0.8.13,<0.9.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipython>=8.18.1",
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+]
+

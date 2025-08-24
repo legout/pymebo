@@ -1,0 +1,1 @@
+# This file can be deleted - project is now managed by uv and pyproject.toml
